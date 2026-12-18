@@ -85,18 +85,46 @@
     const form=document.querySelector('form[data-framer-name="Form"]');if(!form)return;
     if(form.hasAttribute('onsubmit'))form.removeAttribute('onsubmit');
     const send=form.querySelector(name('Submit Button')),button=send?.querySelector('button');if(!send)return;
-    // The original used a managed form endpoint. This local rebuild never POSTs to it.
+    // This form only opens a draft in the visitor's own mail app. It never sends or POSTs.
     function prepare(e){
       e?.preventDefault();if(!form.reportValidity())return;
       const v=Object.fromEntries(new FormData(form));
-      const email=form.dataset.recipient;if(!email)return;const summary=['Name: '+(v.Name||''),'Email: '+(v.Email||''),'',v.Message||''].join('\n');
+      const email=form.dataset.recipient;
+      if(!email)return;
+      const subject='Project enquiry from '+(v.Name||'the portfolio');
+      const body=['Name: '+(v.Name||''),'Email: '+(v.Email||''),'',v.Message||''].join('\r\n');
+      const mailto='mailto:'+email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body.replace(/\r?\n/g,'\r\n'));
+      const plain='To: '+email+'\nSubject: '+subject+'\n\n'+body;
       let panel=form.querySelector('.fuzz-draft');
-      if(!panel){panel=document.createElement('div');panel.className='fuzz-draft';panel.setAttribute('role','status');form.append(panel);}
-      panel.replaceChildren(document.createTextNode('Nothing has been sent. '));
-      const link=document.createElement('a');link.textContent='Open email draft';link.href='mailto:'+email+'?subject='+encodeURIComponent('Project enquiry from '+(v.Name||'the portfolio'))+'&body='+encodeURIComponent(summary);panel.append(link);
+      if(!panel){panel=document.createElement('div');panel.className='fuzz-draft';form.append(panel);}
+      const status=document.createElement('p');status.className='fuzz-draft-status';status.setAttribute('role','status');
+      status.textContent='Nothing has been sent. If your email app didn’t open, try again or copy the draft.';
+      const actions=document.createElement('div');actions.className='fuzz-draft-actions';
+      const link=document.createElement('a');link.textContent='Open email app';link.href=mailto;
+      const copy=document.createElement('button');copy.type='button';copy.textContent='Copy draft';copy.className='fuzz-copy-draft';
+      actions.append(link,copy);panel.replaceChildren(status,actions);
+      copy.addEventListener('click',async()=>{
+        try{
+          if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');
+          await navigator.clipboard.writeText(plain);
+          status.textContent='Draft copied. Paste it into your email app. Nothing has been sent.';
+        }catch{
+          let field=panel.querySelector('.fuzz-draft-text');
+          if(!field){field=document.createElement('textarea');field.className='fuzz-draft-text';field.readOnly=true;
+            field.setAttribute('aria-label','Email draft to copy');field.rows=5;field.value=plain;panel.append(field);}
+          status.textContent='Copy the selected draft into your email app. Nothing has been sent.';
+          field.focus();field.select();
+        }
+      });
+      // No async boundary: allow browsers to hand off mailto on this user gesture.
+      link.click();
     }
     form.addEventListener('submit',prepare);
-    if(!button){send.setAttribute('role','button');send.tabIndex=0;send.addEventListener('click',prepare);send.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')prepare(e);});}
+    if(!button){
+      send.setAttribute('role','button');send.tabIndex=0;
+      send.addEventListener('click',prepare);
+      send.addEventListener('keydown',e=>{if(!e.repeat&&(e.key==='Enter'||e.key===' '))prepare(e);});
+    }
   }
 
   function hovers(){

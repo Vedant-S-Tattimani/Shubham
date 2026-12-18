@@ -57,3 +57,9 @@
 .fuzz-cursor.pressed .fuzz-face{scale:1;transform:translate(-50%,-50%) scale(.78)}
 .fuzz-cursor.pressed[data-mode="view"] .fuzz-face{transform:translate(-50%,-50%) scale(.9)}
 
+
+/* Draft fallback actions; still local-only. */
+.fuzz-draft-status{margin:0 0 7px}
+.fuzz-draft-actions{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px 16px}
+.fuzz-draft .fuzz-copy-draft{appearance:none;border:0;padding:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.fuzz-draft .fuzz-draft-text{display:block;box-sizing:border-box;width:100%;max-width:100%;margin-top:10px;padding:8px;font:inherit;color:inherit;background:#fff3ea;border:1px solid currentColor;border-radius:4px;resize:vertical}
