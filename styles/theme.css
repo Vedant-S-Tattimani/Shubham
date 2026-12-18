@@ -1,0 +1,30 @@
+/* EDIT HERE: the nine colors shared by the Fuzz website.
+ * The local HTML should link this file after its page stylesheet.
+ * Changing a value below updates every component using that theme color.
+ * The published layout uses TG - Neighbor Regular (display) and Inter (text).
+ * Layout widths: mobile <810px, tablet 810–1199px, desktop >=1200px.
+ */
+:root {
+  --fuzz-brand-red: #cf090d;
+  --fuzz-white: #fff;
+  --fuzz-ink: #1c0707;
+  --fuzz-white-18: #ffffff2e;
+  --fuzz-deep-red: #a80408;
+  --fuzz-cream: #fff3ea;
+  --fuzz-ink-12: #1c07071f;
+  --fuzz-white-70: #ffffffb3;
+  --fuzz-ink-60: #1c070799;
+}
+
+/* Bridge the original component variables to the editable palette. */
+body {
+  --token-9a70a37e-3b51-4e09-8006-f8dd3f85b419: var(--fuzz-brand-red);
+  --token-01715b90-581b-44ae-9a37-1de5f02cee13: var(--fuzz-white);
+  --token-d245f831-424f-4ede-8fd1-2a419a38951b: var(--fuzz-ink);
+  --token-bec97b65-1e82-4e88-81d1-2467728bd63d: var(--fuzz-white-18);
+  --token-9d61dc19-6673-4598-ba4b-df2e12423955: var(--fuzz-deep-red);
+  --token-81bf62b3-2abc-4a35-a153-b55d23a91220: var(--fuzz-cream);
+  --token-3bf99461-1ce5-4894-8f02-d474dfda7bbf: var(--fuzz-ink-12);
+  --token-d4202e5e-4847-4a30-af0f-4c3c53a4c0d8: var(--fuzz-white-70);
+  --token-9a4ebd98-c41c-4dbc-9755-c98b08cc5684: var(--fuzz-ink-60);
+}

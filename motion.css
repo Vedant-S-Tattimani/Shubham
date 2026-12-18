@@ -1,0 +1,59 @@
+/* Fuzz Studio — interactive component variants and accessible alternatives. */
+:root{--fuzz-ease:cubic-bezier(.22,1,.36,1)}
+[data-framer-name="Marquee"]>ul{opacity:1}
+[data-framer-name="Question Row"]:focus-visible,[data-framer-name="Menu Button"]:focus-visible,[data-framer-name="Sound Toggle"] button:focus-visible,[data-framer-name="Submit Button"]:focus-visible{outline:2px solid currentColor!important;outline-offset:5px}
+[data-framer-name="Answer"][hidden]{display:none!important}
+[data-framer-name="Question Row"] [data-framer-name="Toggle Icon"]{transition:transform .3s var(--fuzz-ease)}
+[data-framer-name="Open"] [data-framer-name="Toggle Icon"]{transform:rotate(45deg)}
+.framer-JJ3Kg.hover [data-framer-name="Question"] h3,.framer-F9AV9.hover :is([data-framer-name="Title"],[data-framer-name="Number"]) :is(p,h3){color:var(--token-9a70a37e-3b51-4e09-8006-f8dd3f85b419,#cf090d)!important}
+.framer-F9AV9 h3,.framer-F9AV9 p,.framer-JJ3Kg h3{transition:color .35s var(--fuzz-ease)}
+[data-framer-name="Arrow Roll"] svg{transition:top .35s var(--fuzz-ease),left .35s var(--fuzz-ease)}
+[name="Project Card"] [data-framer-name="Cover Image"]{transition:top .6s var(--fuzz-ease),left .6s var(--fuzz-ease),width .6s var(--fuzz-ease),height .6s var(--fuzz-ease)}
+[name="Project Card"] [data-framer-name="Badge"]{transition:opacity .6s var(--fuzz-ease),top .6s var(--fuzz-ease)}
+[name="Project Card"].hover [data-framer-name="Badge"]{opacity:1!important}
+.fuzz-close{position:relative}
+.fuzz-close::before,.fuzz-close::after{content:"";position:absolute;inset:50% auto auto 50%;height:2px;width:18px;background:#1c0707;border-radius:2px;transform:translate(-50%,-50%) rotate(45deg);pointer-events:none}
+.fuzz-close::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.fuzz-draft{align-self:stretch;color:#1c0707;font:500 16px/1.4 Inter,Arial,sans-serif}
+.fuzz-draft a{color:inherit;text-decoration:underline}
+[data-framer-name="Submit Button"][role="button"]{cursor:pointer}
+.fuzz-cursor{position:fixed;left:0;top:0;width:0;height:0;z-index:2147483647;pointer-events:none;user-select:none;contain:layout style}
+.fuzz-cursor[hidden]{display:none}
+.fuzz-cursor .fuzz-face,.fuzz-cursor .fuzz-view{position:absolute;left:0;top:0;transform:translate(-50%,-50%);transition:width .18s,height .18s,background-color .18s,opacity .18s}
+.fuzz-face{width:24px;height:24px;background:#fff;color:#1c0707;display:flex;align-items:center;justify-content:center;gap:3px;border-radius:50%}
+.fuzz-face i{display:block;background:currentColor;width:2.5px;height:5px;border-radius:100%;animation:fuzz-blink 4.4s ease infinite}
+.fuzz-face b{display:none;position:absolute;left:50%;top:51%;width:9px;height:5px;transform:translateX(-50%);border-bottom:1.5px solid currentColor;border-radius:0 0 12px 12px}
+.fuzz-view{opacity:0;color:#1c0707;font:600 11px/1 Inter,Arial,sans-serif;white-space:nowrap}
+.fuzz-cursor[data-mode="light"] .fuzz-face,.fuzz-cursor[data-mode="question"] .fuzz-face{background:#1c0707;color:#fff}
+.fuzz-cursor[data-mode="smile"] .fuzz-face b{display:block}
+.fuzz-cursor[data-mode="hop"] .fuzz-face{animation:fuzz-hop .45s var(--fuzz-ease)}
+.fuzz-cursor[data-mode="view"] .fuzz-face{width:64px;height:64px}
+.fuzz-cursor[data-mode="view"] i{opacity:0}
+.fuzz-cursor[data-mode="view"] .fuzz-view{opacity:1}
+.fuzz-cursor.pressed .fuzz-face{scale:1.12 .8;transform-origin:left top}
+@keyframes fuzz-blink{0%,44%,48%,100%{scale:1 1}46%{scale:1 .12}}
+@keyframes fuzz-hop{0%,100%{translate:0 0}40%{translate:0 -6px}}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  html.fuzz-custom-cursor,html.fuzz-custom-cursor body *,html.fuzz-custom-cursor body *::after,html.fuzz-custom-cursor body *::before{cursor:none!important}
+}
+@media (prefers-reduced-motion:reduce){.fuzz-cursor{display:none!important}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+
+/* Recovered cursor silhouette and fur textures. The hotspot and character separate on links. */
+.fuzz-cursor .fuzz-face{--fur:#fff;--ink:#1c0707;position:absolute;display:block;width:26px;height:26px;border-radius:0;background:var(--fur);color:var(--ink);mask:url("./assets/images/8PuI9h3xlaIsUjSedISxKKb3do.png") center/contain no-repeat;transition:width .35s var(--fuzz-ease),height .35s var(--fuzz-ease),left .35s var(--fuzz-ease),top .35s var(--fuzz-ease),background .2s;}
+.fuzz-face::before{content:"";position:absolute;inset:0;background:url("./assets/images/RZCL95h0NV8JO62PU3Sng9AAe5I.png") center/100% 100%;mix-blend-mode:multiply}
+.fuzz-face i,.fuzz-cursor[data-mode="view"] i{position:absolute;top:33%;width:12.88%;height:22%;left:32%;opacity:1}
+.fuzz-face i+i{left:55%}
+.fuzz-cursor[data-mode="light"] .fuzz-face,.fuzz-cursor[data-mode="question"] .fuzz-face,.fuzz-cursor[data-mode="view"] .fuzz-face{background:#cf090d;color:#1c0707}
+.fuzz-cursor[data-mode="hop"] .fuzz-face,.fuzz-cursor[data-mode="question"] .fuzz-face{width:24px;height:24px;left:18px;top:-18px;animation:none}
+.fuzz-cursor[data-mode="smile"] .fuzz-face{width:34px;height:34px;left:21.6px;top:-21.6px}
+.fuzz-cursor[data-mode="view"] .fuzz-face{width:92px;height:92px}
+.fuzz-cursor[data-mode="view"] .fuzz-face i{top:27%}
+.fuzz-cursor[data-mode="view"] .fuzz-view{color:white;top:19.2px;font:600 13px/1.2 Inter,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.fuzz-cursor:is([data-mode="hop"],[data-mode="question"],[data-mode="smile"])::before{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;box-sizing:border-box;border:1.5px solid #1c0707;border-radius:50%;background:white}
+.fuzz-cursor[data-mode="question"]::before{background:#cf090d;border-color:white}
+.fuzz-cursor:is([data-mode="hop"],[data-mode="question"]) b{display:block;left:42%;top:65.5%;border:0;width:11%;height:13%;background:currentColor;border-radius:50%}
+.fuzz-cursor[data-mode="smile"] .fuzz-face b{left:50%;top:62.5%;width:20%;height:11%;border:0;border-radius:1px 1px 100px 100px;background:currentColor}
+.fuzz-cursor[data-mode="smile"] .fuzz-face i,.fuzz-cursor.pressed .fuzz-face i{border:1.6px solid currentColor;background:transparent;border-radius:90% 90% 0 0;border-bottom:0;height:8%;top:37%}
+.fuzz-cursor.pressed .fuzz-face{scale:1;transform:translate(-50%,-50%) scale(.78)}
+.fuzz-cursor.pressed[data-mode="view"] .fuzz-face{transform:translate(-50%,-50%) scale(.9)}
+

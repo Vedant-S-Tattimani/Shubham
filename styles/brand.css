@@ -1,0 +1,7 @@
+/* Shubham wordmark: retains the original responsive 67px/98px logo widths.
+ * Typography is editable in assets/branding/shubham-wordmark.svg.
+ */
+[data-framer-name="Navigation"] [data-framer-name="Logo"] img[src$="/shubham-wordmark.svg"] {
+  object-fit: contain !important;
+  object-position: center !important;
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1998" height="893" viewBox="0 0 300 134.084084" role="img" aria-labelledby="title">
+  <title id="title">Shubham</title>
+  <desc>Original hand-lettered white Shubham wordmark.</desc>
+  <!-- One path per letter; use the inherited exact-size header image box. -->
+  <g fill="none" stroke="#fff" stroke-width="9.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M57 36C45 21 18 30 13 47C6 69 57 61 51 87C47 111 13 116 7 99"/>
+    <path d="M55 109C61 83 63 58 70 33M57 101C66 78 76 65 85 67C97 69 86 99 91 105C94 109 101 102 104 96"/>
+    <path d="M106 67C103 79 96 103 107 107C118 112 129 91 135 69C133 80 123 106 135 107C140 107 143 101 147 96"/>
+    <path d="M147 98C154 75 152 55 158 36C161 24 171 24 171 37C171 56 157 74 150 87C161 70 171 66 177 73C184 83 171 109 159 108C152 108 148 103 147 98"/>
+    <path d="M181 108C185 89 190 61 196 32M183 101C190 85 201 66 209 68C221 71 211 100 216 105C220 108 226 101 228 97"/>
+    <path d="M249 73C243 65 231 71 226 85C221 96 222 108 230 108C242 108 252 83 252 70C248 85 241 107 251 107C256 107 259 103 262 98"/>
+    <path d="M259 108C261 93 265 77 267 67M262 99C270 84 275 71 281 72C289 74 280 97 280 101C286 82 294 66 297 72C302 80 290 101 295 105" transform="translate(-4 0)"/>
+  </g>
+</svg>
